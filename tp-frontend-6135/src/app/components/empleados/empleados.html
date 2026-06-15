@@ -1,0 +1,43 @@
+<div class="container-fluid py-4">
+  <h2 class="fw-bold mb-4">
+    <i class="bi bi-person-badge-fill text-warning me-2"></i>Empleados
+  </h2>
+
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-warning fw-semibold">Alta de Empleado</div>
+    <div class="card-body row g-2">
+      <div class="col-md-3"><input class="form-control" placeholder="Nombre" [(ngModel)]="nuevo.nombre" /></div>
+      <div class="col-md-3"><input class="form-control" placeholder="Apellido" [(ngModel)]="nuevo.apellido" /></div>
+      <div class="col-md-3"><input class="form-control" placeholder="DNI" [(ngModel)]="nuevo.dni" /></div>
+      <div class="col-md-3"><input class="form-control" placeholder="Email" [(ngModel)]="nuevo.email" /></div>
+      <div class="col-12"><button class="btn btn-warning" (click)="crear()">Guardar empleado</button></div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body d-flex gap-2 align-items-center">
+      <input class="form-control" type="number" style="max-width:120px" [(ngModel)]="idBusqueda" />
+      <button class="btn btn-outline-warning" (click)="buscarUno()">Obtener un empleado</button>
+      <span *ngIf="empleadoSeleccionado" class="ms-2">
+        {{ empleadoSeleccionado.nombre }} {{ empleadoSeleccionado.apellido }} - {{ empleadoSeleccionado.email }}
+      </span>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="text-center py-4"><div class="spinner-border text-warning"></div></div>
+
+  <div class="row g-3" *ngIf="!cargando">
+    <div class="col-md-4" *ngFor="let e of empleados">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <h5 class="card-title mb-1">{{ e.nombre }} {{ e.apellido }}</h5>
+          <p class="text-muted mb-1">DNI: {{ e.dni }}</p>
+          <p class="text-muted mb-0">Email: {{ e.email }}</p>
+          <span class="badge bg-secondary mt-2">ID: {{ e.id }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

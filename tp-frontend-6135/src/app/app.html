@@ -1,0 +1,46 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
+  <div class="container-fluid">
+    <a class="navbar-brand fw-bold" routerLink="/socios">
+      <i class="bi bi-server me-2"></i>TP Backend-Frontend 6135
+    </a>
+    <button
+      class="navbar-toggler"
+      type="button"
+      data-bs-toggle="collapse"
+      data-bs-target="#navbarMain"
+      aria-controls="navbarMain"
+      aria-expanded="false"
+      aria-label="Toggle navigation"
+    >
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navbarMain">
+      <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/socios" routerLinkActive="active">
+            <i class="bi bi-people-fill me-1"></i>Socios
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/transacciones" routerLinkActive="active">
+            <i class="bi bi-arrow-left-right me-1"></i>Transacciones
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/empleados" routerLinkActive="active">
+            <i class="bi bi-person-badge-fill me-1"></i>Empleados
+          </a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link" routerLink="/publicaciones" routerLinkActive="active">
+            <i class="bi bi-newspaper me-1"></i>Publicaciones
+          </a>
+        </li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<main class="bg-light min-vh-100">
+  <router-outlet />
+</main>

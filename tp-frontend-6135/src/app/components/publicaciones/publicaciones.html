@@ -1,0 +1,67 @@
+<div class="container-fluid py-4">
+  <h2 class="fw-bold mb-4">
+    <i class="bi bi-newspaper text-info me-2"></i>Publicaciones
+  </h2>
+
+  <div *ngIf="error" class="alert alert-danger">{{ error }}</div>
+
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-header bg-info text-white fw-semibold">Nueva Publicacion</div>
+    <div class="card-body row g-2">
+      <div class="col-md-4"><input class="form-control" placeholder="Titulo" [(ngModel)]="nueva.titulo" /></div>
+      <div class="col-md-4"><input class="form-control" placeholder="Fecha (string)" [(ngModel)]="nueva.fechaPublicacion" /></div>
+      <div class="col-md-4">
+        <select class="form-select" [(ngModel)]="nueva.empleadoId">
+          <option *ngFor="let e of empleados" [ngValue]="e.id">{{ e.nombre }} {{ e.apellido }}</option>
+        </select>
+      </div>
+      <div class="col-12"><textarea class="form-control" rows="2" placeholder="Contenido" [(ngModel)]="nueva.contenido"></textarea></div>
+      <div class="col-12"><input class="form-control" placeholder="Imagen base64 (opcional)" [(ngModel)]="nueva.imagenAsociada" /></div>
+      <div class="col-12">
+        <button class="btn btn-info text-white" (click)="crear()">Publicar</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0 mb-4">
+    <div class="card-body row g-2 align-items-end">
+      <div class="col-md-5"><input class="form-control" placeholder="Buscar en titulo..." [(ngModel)]="tituloBusqueda" /></div>
+      <div class="col-md-3">
+        <select class="form-select" [(ngModel)]="vigenteBusqueda">
+          <option [ngValue]="null">Vigente: todos</option>
+          <option [ngValue]="true">Solo vigentes</option>
+          <option [ngValue]="false">No vigentes</option>
+        </select>
+      </div>
+      <div class="col-md-2"><button class="btn btn-outline-info w-100" (click)="buscar()">Buscar</button></div>
+      <div class="col-md-2"><button class="btn btn-link w-100" (click)="cargar()">Ver todas</button></div>
+    </div>
+  </div>
+
+  <div *ngIf="cargando" class="text-center py-4"><div class="spinner-border text-info"></div></div>
+
+  <div class="row g-4" *ngIf="!cargando">
+    <div class="col-md-6" *ngFor="let p of publicaciones">
+      <div class="card shadow-sm border-0 h-100">
+        <div class="card-body">
+          <div class="d-flex justify-content-between align-items-start">
+            <h5 class="card-title">{{ p.titulo }}</h5>
+            <span class="badge" [ngClass]="p.vigente ? 'bg-success' : 'bg-secondary'">
+              {{ p.vigente ? 'Vigente' : 'No vigente' }}
+            </span>
+          </div>
+          <p class="text-muted small mb-2">{{ p.fechaPublicacion }}</p>
+          <p>{{ p.contenido }}</p>
+          <p class="small text-muted mb-3" *ngIf="p.empleado">
+            <i class="bi bi-person me-1"></i>
+            {{ p.empleado.nombre }} {{ p.empleado.apellido }} ({{ p.empleado.email }})
+          </p>
+          <div class="d-flex gap-2">
+            <button class="btn btn-sm btn-outline-info" (click)="toggleVigente(p)">Cambiar vigencia</button>
+            <button class="btn btn-sm btn-outline-danger" (click)="eliminar(p.id)">Eliminar</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

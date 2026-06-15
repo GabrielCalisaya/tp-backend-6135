@@ -1,0 +1,199 @@
+{
+  "info": {
+    "name": "TP Backend 6135",
+    "description": "Coleccion Postman - Socios, Transacciones, Empleados y Publicaciones",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:3000"
+    }
+  ],
+  "item": [
+    {
+      "name": "PTO 1 - Socios",
+      "item": [
+        {
+          "name": "POST Alta Socio",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Juan\",\n  \"apellido\": \"Perez\",\n  \"foto\": \"https://ejemplo.com/foto.jpg\",\n  \"dni\": \"30123456\",\n  \"numeroSocio\": 1001,\n  \"activo\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/socios"
+          }
+        },
+        {
+          "name": "GET Todos los Socios",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/socios"
+          }
+        },
+        {
+          "name": "GET Socios Activos",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/socios/activos"
+          }
+        },
+        {
+          "name": "PUT Modificar Socio",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"activo\": false\n}"
+            },
+            "url": "{{baseUrl}}/api/socios/1"
+          }
+        },
+        {
+          "name": "DELETE Eliminar Socio",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/socios/1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PTO 2 - Transacciones",
+      "item": [
+        {
+          "name": "POST Alta Transaccion",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"idiomaOrigen\": \"es\",\n  \"textoOrigen\": \"Hola mundo\",\n  \"idiomaDestino\": \"en\",\n  \"textoDestino\": \"Hello world\",\n  \"emailCliente\": \"cliente@mail.com\"\n}"
+            },
+            "url": "{{baseUrl}}/api/transacciones"
+          }
+        },
+        {
+          "name": "GET Todas las Transacciones",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/transacciones"
+          }
+        },
+        {
+          "name": "GET Historico por Email",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/transacciones/cliente/cliente@mail.com"
+          }
+        },
+        {
+          "name": "GET Por Idiomas (params)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/transacciones/es/en"
+          }
+        }
+      ]
+    },
+    {
+      "name": "PTO 3 - Empleados y Publicaciones",
+      "item": [
+        {
+          "name": "POST Alta Empleado",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"nombre\": \"Maria\",\n  \"apellido\": \"Gomez\",\n  \"dni\": \"28999888\",\n  \"email\": \"maria@gomez.com\"\n}"
+            },
+            "url": "{{baseUrl}}/api/empleados"
+          }
+        },
+        {
+          "name": "GET Todos los Empleados",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/empleados"
+          }
+        },
+        {
+          "name": "GET Un Empleado",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/empleados/1"
+          }
+        },
+        {
+          "name": "POST Alta Publicacion",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"Novedades del club\",\n  \"contenido\": \"Texto de la publicacion de prueba.\",\n  \"imagenAsociada\": \"iVBORw0KGgo=\",\n  \"fechaPublicacion\": \"2026-06-15\",\n  \"vigente\": true,\n  \"empleadoId\": 1\n}"
+            },
+            "url": "{{baseUrl}}/api/publicaciones"
+          }
+        },
+        {
+          "name": "GET Todas las Publicaciones (con Empleado)",
+          "request": {
+            "method": "GET",
+            "url": "{{baseUrl}}/api/publicaciones"
+          }
+        },
+        {
+          "name": "PUT Modificar Publicacion",
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"vigente\": false\n}"
+            },
+            "url": "{{baseUrl}}/api/publicaciones/1"
+          }
+        },
+        {
+          "name": "DELETE Eliminar Publicacion",
+          "request": {
+            "method": "DELETE",
+            "url": "{{baseUrl}}/api/publicaciones/1"
+          }
+        },
+        {
+          "name": "GET Buscar Publicaciones (titulo + vigente)",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/api/publicaciones/buscar?titulo=club&vigente=true",
+              "host": ["{{baseUrl}}"],
+              "path": ["api", "publicaciones", "buscar"],
+              "query": [
+                { "key": "titulo", "value": "club" },
+                { "key": "vigente", "value": "true" }
+              ]
+            }
+          }
+        },
+        {
+          "name": "POST Buscar Publicaciones (titulo + vigente)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"titulo\": \"club\",\n  \"vigente\": true\n}"
+            },
+            "url": "{{baseUrl}}/api/publicaciones/buscar"
+          }
+        }
+      ]
+    }
+  ]
+}
